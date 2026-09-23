@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # LENGUAJE DE PROGRAMACIÓN + GESTOR DE BD (Docker 1 - Backend)
+  backend:
+    build: ./backend
+    container_name: backend_node
+    restart: always
+    expose:
+      - "3000"
+    networks:
+      - red_interna
+
+  # SERVIDOR WEB + APLICACIÓN WEB (Docker 1 - Frontend)
+  frontend:
+    build: ./frontend
+    container_name: portafolio_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      - red_interna
+
+# SERVIDOR RED (Red bridge especificada en el pizarrón)
+networks:
+  red_interna:
+    driver: bridge

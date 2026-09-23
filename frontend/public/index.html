@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio de Evidencias - Cómputo en la Nube</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO SOLICITADO (TECNM - TITULO - ITS) -->
+  <header class="top-header d-flex justify-content-between align-items-center">
+    <div class="fw-bold text-primary fs-4">TECNM</div>
+    <div class="text-center">
+      <h4 class="m-0 fw-bold">PORTAFOLIO DE EVIDENCIAS</h4>
+      <small class="text-muted">Cómputo en la Nube | Sistemas Computacionales</small>
+    </div>
+    <div class="fw-bold text-danger fs-4">ITS</div>
+  </header>
+
+  <div class="d-flex">
+    <!-- MENU OPCIONES (LATERAL IZQUIERDO) -->
+    <aside class="sidebar p-3">
+      <h6 class="text-uppercase text-muted fw-bold border-bottom pb-2">MENÚ OPCIONES</h6>
+      <ul class="nav nav-pills flex-column gap-2 mt-3" id="mainMenu">
+        <li class="nav-item">
+          <a class="nav-link active" href="#" onclick="switchTab('portada', event)"><i class="bi bi-house-door me-2"></i>Portada</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#" onclick="switchTab('evidencias', event)"><i class="bi bi-folder-symlink me-2"></i>Evidencias (Videos)</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#" onclick="switchTab('arquitectura', event)"><i class="bi bi-diagram-3 me-2"></i>Arquitectura Clase</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark" href="#" onclick="switchTab('conclusiones', event)"><i class="bi bi-journal-check me-2"></i>Conclusión</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+      
+      <!-- PORTADA -->
+      <section id="sec-portada" class="content-section">
+        <div class="card shadow-sm p-4 mb-4 border-0">
+          <h2 class="border-bottom pb-2">Información del Estudiante</h2>
+          <div class="row mt-3">
+            <div class="col-md-6">
+              <p><strong>Materia:</strong> Cómputo en la Nube</p>
+              <p><strong>Institución:</strong> TecNM / Instituto Tecnológico de Saltillo</p>
+              <p><strong>Programa:</strong> Ingeniería en Sistemas Computacionales</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Propósito del Portafolio:</strong> Recopilación y documentación de las evidencias de actividades y exploraciones en la nube, servidas mediante arquitectura en contenedores.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVIDENCIAS (SE CARGAN DESDE LA BD A TRAVÉS DEL BACKEND) -->
+      <section id="sec-evidencias" class="content-section d-none">
+        <h3 class="mb-4"><i class="bi bi-collection-play me-2"></i>Evidencias Audiovisuales</h3>
+        <div class="row g-4" id="evidencias-container">
+          <!-- Dinámico -->
+        </div>
+      </section>
+
+      <!-- DIAGRAMA DE ARQUITECTURA -->
+      <section id="sec-arquitectura" class="content-section d-none">
+        <h3 class="mb-3">Infraestructura de TI en la Organización</h3>
+        <p class="text-muted">Esquema exacto de la clase (Docker 1, Docker 2 Legacy y Kubernetes)[cite: 4].</p>
+        
+        <div class="arch-k8s mb-4">
+          <h5 class="text-primary fw-bold mb-3"><i class="bi bi-cpu me-2"></i>KUBERNETES</h5>
+          <div class="row g-3">
+            <!-- DOCKER 1 -->
+            <div class="col-md-6">
+              <div class="arch-box h-100">
+                <h6 class="fw-bold text-dark border-bottom pb-2">DOCKER 1</h6>
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-globe me-2"></i>Aplicación Web[cite: 4]</li>
+                  <li><i class="bi bi-hdd-network me-2"></i>Cliente / Internet[cite: 4]</li>
+                  <li><i class="bi bi-server me-2"></i>Servidor Web (Nginx)[cite: 4]</li>
+                  <li><i class="bi bi-code-slash me-2"></i>Lenguaje de Programación Servidor (Node.js/Express)[cite: 4]</li>
+                  <li><i class="bi bi-database me-2"></i>Gestor de B.D. (SQLite)[cite: 4]</li>
+                  <li><i class="bi bi-ethernet me-2"></i>Servidor Red[cite: 4]</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- DOCKER 2 -->
+            <div class="col-md-6">
+              <div class="arch-box h-100">
+                <h6 class="fw-bold text-dark border-bottom pb-2">DOCKER 2</h6>
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-display me-2"></i>Aplicación de Escritorio[cite: 4]</li>
+                  <li><i class="bi bi-windows me-2"></i>S.O. Windows 7 32-bits[cite: 4]</li>
+                  <li><i class="bi bi-box me-2"></i>VB6[cite: 4]</li>
+                  <li><i class="bi bi-database-gear me-2"></i>FoxPro (DB)[cite: 4]</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCLUSIÓN -->
+      <section id="sec-conclusiones" class="content-section d-none">
+        <div class="card shadow-sm p-4 border-0">
+          <h3>Conclusión y Reflexión Final</h3>
+          <p class="mt-2">Integración exitosa de arquitectura multinivel servida en contenedores Docker y desplegada en la nube.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
