@@ -1,3 +1,8 @@
 node_modules/
 backend/src/portafolio.db
 frontend/public/assets/videos/*.mp4
+
+# Archivos locales del agente / wiki
+.opencode/
+AGENTS.md
+Portafolio/
