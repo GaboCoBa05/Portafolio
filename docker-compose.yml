@@ -15,6 +15,11 @@ services:
     container_name: portafolio_frontend
     ports:
       - "80:80"
+    volumes:
+      # Los videos NO se hornean en la imagen: se suben por scp a esta carpeta
+      # del host y nginx los sirve en solo lectura. Así, cambiar un video no
+      # requiere reconstruir el contenedor.
+      - ./frontend/public/assets/videos:/usr/share/nginx/html/assets/videos:ro
     depends_on:
       - backend
     restart: always

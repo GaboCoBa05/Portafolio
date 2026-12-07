@@ -1,0 +1,4 @@
+# Contexto de build: ./frontend
+# Los videos se sirven desde un volumen montado en tiempo de ejecución
+# (ver docker-compose.yml), no desde la imagen.
+public/assets/videos

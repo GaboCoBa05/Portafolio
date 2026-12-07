@@ -1,0 +1,5 @@
+# Contexto de build: ./backend
+node_modules
+npm-debug.log
+portafolio.db
+src/portafolio.db
