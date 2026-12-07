@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # LENGUAJE DE PROGRAMACIÓN + GESTOR DE BD (Docker 1 - Backend)
   backend:

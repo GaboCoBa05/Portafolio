@@ -1,1 +1,3 @@
+node_modules/
+backend/src/portafolio.db
 frontend/public/assets/videos/*.mp4

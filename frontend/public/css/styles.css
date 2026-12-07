@@ -7,7 +7,36 @@ body {
 .top-header {
   background-color: #ffffff;
   border-bottom: 2px solid #dee2e6;
-  padding: 12px 24px;
+  padding: 10px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* Logo vertical del TecNM: se fija la altura, nunca el ancho */
+.brand-logo {
+  height: 58px;
+  width: auto;
+  display: block;
+}
+
+.header-its {
+  flex-shrink: 0;
+  line-height: 1.1;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 576px) {
+  .brand-logo {
+    height: 42px;
+  }
+  .top-header h1 {
+    font-size: 1rem;
+  }
 }
 
 .sidebar {
