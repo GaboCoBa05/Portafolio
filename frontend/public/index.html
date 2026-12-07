@@ -3,128 +3,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de evidencias de la materia Cómputo en la Nube, Ingeniería en Sistemas Computacionales, TecNM / ITS Saltillo.">
-  <title>Portafolio de Evidencias - Cómputo en la Nube</title>
+  <meta name="description" content="Portafolio de evidencias de la materia Cómputo en la Nube, Ingeniería en Sistemas Computacionales, TecNM / Instituto Tecnológico de Saltillo.">
+  <meta name="theme-color" content="#18316b">
+  <title>Portafolio de Evidencias · Cómputo en la Nube</title>
   <link rel="icon" type="image/png" href="assets/LOGO-VERTICAL-TECNM.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 
-  <!-- ENCABEZADO SOLICITADO (TECNM - TITULO - ITS) -->
-  <header class="top-header d-flex justify-content-between align-items-center gap-3">
-    <a href="#" class="brand" onclick="switchTab('portada', event)" aria-label="Tecnológico Nacional de México - Ir a portada">
-      <img class="brand-logo" src="assets/LOGO-VERTICAL-TECNM.png" alt="Tecnológico Nacional de México">
-    </a>
-    <div class="text-center flex-grow-1">
-      <h1 class="h4 m-0 fw-bold">PORTAFOLIO DE EVIDENCIAS</h1>
-      <small class="text-muted">Cómputo en la Nube | Sistemas Computacionales</small>
-    </div>
-    <div class="header-its text-danger fw-bold text-end">
-      <span class="d-block lh-1">ITS</span>
-      <small class="fw-normal text-muted lh-1">Saltillo</small>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ENCABEZADO: LOGO TECNM · TÍTULO · ESCUDO ITS -->
+  <header class="top-header">
+    <div class="header-grid">
+      <a href="#portada" class="brand" aria-label="Tecnológico Nacional de México, ir a portada">
+        <img class="brand-logo" src="assets/LOGO-VERTICAL-TECNM.png" alt="Tecnológico Nacional de México">
+      </a>
+
+      <div class="header-title">
+        <h1>Portafolio de Evidencias</h1>
+        <p>Cómputo en la Nube · Ingeniería en Sistemas Computacionales</p>
+      </div>
+
+      <a href="#portada" class="brand brand-shield" aria-label="Instituto Tecnológico de Saltillo, ir a portada">
+        <img src="assets/its-logo.png" alt="Escudo del Instituto Tecnológico de Saltillo">
+        <span>ITS Saltillo</span>
+      </a>
     </div>
   </header>
 
-  <div class="d-flex">
-    <!-- MENU OPCIONES (LATERAL IZQUIERDO) -->
-    <aside class="sidebar p-3">
-      <h6 class="text-uppercase text-muted fw-bold border-bottom pb-2">MENÚ OPCIONES</h6>
-      <ul class="nav nav-pills flex-column gap-2 mt-3" id="mainMenu">
-        <li class="nav-item">
-          <a class="nav-link active" href="#" onclick="switchTab('portada', event)"><i class="bi bi-house-door me-2"></i>Portada</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="#" onclick="switchTab('evidencias', event)"><i class="bi bi-folder-symlink me-2"></i>Evidencias (Videos)</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="#" onclick="switchTab('arquitectura', event)"><i class="bi bi-diagram-3 me-2"></i>Arquitectura Clase</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="#" onclick="switchTab('conclusiones', event)"><i class="bi bi-journal-check me-2"></i>Conclusión</a>
-        </li>
-      </ul>
+  <div class="layout">
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" aria-label="Secciones del portafolio">
+      <p class="sidebar-eyebrow">Menú de opciones</p>
+      <nav class="nav flex-column" id="mainMenu">
+        <a class="nav-link" href="#portada" data-section="portada"><i class="bi bi-house-door"></i><span>Portada</span></a>
+        <a class="nav-link" href="#evidencias" data-section="evidencias">
+          <i class="bi bi-collection-play"></i><span>Evidencias</span>
+          <span class="nav-badge" id="ev-count" hidden>0</span>
+        </a>
+        <a class="nav-link" href="#arquitectura" data-section="arquitectura"><i class="bi bi-diagram-3"></i><span>Arquitectura</span></a>
+        <a class="nav-link" href="#conclusiones" data-section="conclusiones"><i class="bi bi-journal-check"></i><span>Conclusión</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-card">
+          <i class="bi bi-box-seam"></i>
+          <p><strong>2 contenedores</strong><br>nginx + Express sobre una red bridge interna.</p>
+        </div>
+        <p class="api-pill" id="api-status" data-state="loading">
+          <span class="dot"></span><span class="api-text">Verificando API…</span>
+        </p>
+      </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="main-content">
-      
+    <main id="main" class="main-content">
+
       <!-- PORTADA -->
       <section id="sec-portada" class="content-section">
-        <div class="card shadow-sm p-4 mb-4 border-0">
-          <h2 class="border-bottom pb-2">Información del Estudiante</h2>
-          <div class="row mt-3">
-            <div class="col-md-6">
-              <p><strong>Materia:</strong> Cómputo en la Nube</p>
-              <p><strong>Institución:</strong> TecNM / Instituto Tecnológico de Saltillo</p>
-              <p><strong>Programa:</strong> Ingeniería en Sistemas Computacionales</p>
-            </div>
-            <div class="col-md-6">
-              <p><strong>Propósito del Portafolio:</strong> Recopilación y documentación de las evidencias de actividades y exploraciones en la nube, servidas mediante arquitectura en contenedores.</p>
-            </div>
+        <div class="hero">
+          <p class="hero-eyebrow"><i class="bi bi-cloud"></i> Cómputo en la Nube</p>
+          <h2>Exploración y despliegue de servicios en AWS y Azure</h2>
+          <p class="hero-text">
+            Este portafolio reúne las evidencias en video de la materia. El sitio corre en dos
+            contenedores Docker: nginx sirve la interfaz y hace proxy hacia Express, que consulta
+            las evidencias desde SQLite.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-brand" href="#evidencias"><i class="bi bi-play-circle"></i> Ver evidencias</a>
+            <a class="btn btn-ghost" href="#arquitectura"><i class="bi bi-diagram-3"></i> Ver arquitectura</a>
           </div>
+          <ul class="hero-chips">
+            <li>AWS</li>
+            <li>Azure</li>
+            <li>Docker Compose</li>
+            <li>SQLite</li>
+          </ul>
+          <dl class="hero-stats">
+            <div><dt>3</dt><dd>evidencias en video</dd></div>
+            <div><dt>2</dt><dd>contenedores Docker</dd></div>
+            <div><dt>1</dt><dd>volumen de solo lectura</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <i class="bi bi-mortarboard"></i>
+            <h3>Materia</h3>
+            <p>Cómputo en la Nube</p>
+          </article>
+          <article class="info-card">
+            <i class="bi bi-diagram-2"></i>
+            <h3>Programa</h3>
+            <p>Ingeniería en Sistemas Computacionales</p>
+          </article>
+          <article class="info-card">
+            <i class="bi bi-building"></i>
+            <h3>Institución</h3>
+            <p>TecNM / Instituto Tecnológico de Saltillo</p>
+          </article>
+          <article class="info-card">
+            <i class="bi bi-bullseye"></i>
+            <h3>Propósito</h3>
+            <p>Documentar las prácticas de la materia con evidencias audiovisuales servidas desde una base de datos.</p>
+          </article>
         </div>
       </section>
 
-      <!-- EVIDENCIAS (SE CARGAN DESDE LA BD A TRAVÉS DEL BACKEND) -->
+      <!-- EVIDENCIAS: SE GENERAN DESDE /api/evidencias -->
       <section id="sec-evidencias" class="content-section d-none">
-        <h3 class="mb-4"><i class="bi bi-collection-play me-2"></i>Evidencias Audiovisuales</h3>
+        <div class="section-head">
+          <div>
+            <h2>Evidencias audiovisuales</h2>
+            <p>Cada tarjeta se genera desde un registro de la base de datos, no desde el HTML.</p>
+          </div>
+          <span class="chip"><i class="bi bi-database"></i> SQLite</span>
+        </div>
         <div class="row g-4" id="evidencias-container">
           <!-- Dinámico -->
         </div>
       </section>
 
-      <!-- DIAGRAMA DE ARQUITECTURA -->
+      <!-- ARQUITECTURA REAL DEL PROYECTO -->
       <section id="sec-arquitectura" class="content-section d-none">
-        <h3 class="mb-3">Infraestructura de TI en la Organización</h3>
-        <p class="text-muted">Esquema exacto de la clase (Docker 1, Docker 2 Legacy y Kubernetes).</p>
-        
-        <div class="arch-k8s mb-4">
-          <h5 class="text-primary fw-bold mb-3"><i class="bi bi-cpu me-2"></i>KUBERNETES</h5>
-          <div class="row g-3">
-            <!-- DOCKER 1 -->
-            <div class="col-md-6">
-              <div class="arch-box h-100">
-                <h6 class="fw-bold text-dark border-bottom pb-2">DOCKER 1</h6>
-                <ul class="list-unstyled">
-                  <li><i class="bi bi-globe me-2"></i>Aplicación Web</li>
-                  <li><i class="bi bi-hdd-network me-2"></i>Cliente / Internet</li>
-                  <li><i class="bi bi-server me-2"></i>Servidor Web (Nginx)</li>
-                  <li><i class="bi bi-code-slash me-2"></i>Lenguaje de Programación Servidor (Node.js/Express)</li>
-                  <li><i class="bi bi-database me-2"></i>Gestor de B.D. (SQLite)</li>
-                  <li><i class="bi bi-ethernet me-2"></i>Servidor Red</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- DOCKER 2 -->
-            <div class="col-md-6">
-              <div class="arch-box h-100">
-                <h6 class="fw-bold text-dark border-bottom pb-2">DOCKER 2</h6>
-                <ul class="list-unstyled">
-                  <li><i class="bi bi-display me-2"></i>Aplicación de Escritorio</li>
-                  <li><i class="bi bi-windows me-2"></i>S.O. Windows 7 32-bits</li>
-                  <li><i class="bi bi-box me-2"></i>VB6</li>
-                  <li><i class="bi bi-database-gear me-2"></i>FoxPro (DB)</li>
-                </ul>
-              </div>
-            </div>
+        <div class="section-head">
+          <div>
+            <h2>Arquitectura del proyecto</h2>
+            <p>Los dos contenedores que sirven este sitio y cómo se comunican.</p>
           </div>
+          <span class="chip"><i class="bi bi-hdd-network"></i> red_interna</span>
+        </div>
+
+        <div class="flow" role="list" aria-label="Flujo de una petición">
+          <div class="flow-node" role="listitem">
+            <i class="bi bi-globe2"></i>
+            <strong>Navegador</strong>
+            <span>Cliente · HTTP</span>
+          </div>
+          <i class="bi bi-arrow-right flow-arrow" aria-hidden="true"></i>
+          <div class="flow-node is-primary" role="listitem">
+            <i class="bi bi-window-stack"></i>
+            <strong>nginx</strong>
+            <span>frontend · :80</span>
+          </div>
+          <i class="bi bi-arrow-right flow-arrow" aria-hidden="true"></i>
+          <div class="flow-node is-primary" role="listitem">
+            <i class="bi bi-hdd-stack"></i>
+            <strong>Express</strong>
+            <span>backend · :3000</span>
+          </div>
+          <i class="bi bi-arrow-right flow-arrow" aria-hidden="true"></i>
+          <div class="flow-node" role="listitem">
+            <i class="bi bi-database"></i>
+            <strong>SQLite</strong>
+            <span>portafolio.db</span>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <header>
+              <i class="bi bi-window-stack"></i>
+              <div>
+                <h3>frontend</h3>
+                <p>docker 1 · nginx:alpine</p>
+              </div>
+            </header>
+            <ul>
+              <li>Publica el puerto <strong>80</strong> al host.</li>
+              <li>Sirve <code>index.html</code>, CSS, JS y los logos.</li>
+              <li>Proxy de <code>/api/</code> hacia <code>backend:3000</code>.</li>
+              <li>Streaming de video con el módulo <code>mp4</code> de nginx.</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <header>
+              <i class="bi bi-hdd-stack"></i>
+              <div>
+                <h3>backend</h3>
+                <p>docker 2 · node:20-slim</p>
+              </div>
+            </header>
+            <ul>
+              <li>Expone <strong>3000</strong> solo dentro de la red interna.</li>
+              <li><code>GET /api/evidencias</code> y <code>GET /api/status</code>.</li>
+              <li>SQLite con la tabla <code>evidencias</code>.</li>
+              <li>Seed idempotente: <code>INSERT OR IGNORE</code> en cada arranque.</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <header>
+              <i class="bi bi-film"></i>
+              <div>
+                <h3>videos</h3>
+                <p>volumen · solo lectura</p>
+              </div>
+            </header>
+            <ul>
+              <li><code>frontend/public/assets/videos</code> se monta en nginx.</li>
+              <li>Los <code>.mp4</code> no están en git (pesan más de 100 MB).</li>
+              <li>Cambiar un video no requiere reconstruir la imagen.</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <header>
+              <i class="bi bi-cloud-upload"></i>
+              <div>
+                <h3>despliegue</h3>
+                <p>EC2 · Docker Compose</p>
+              </div>
+            </header>
+            <ul>
+              <li>Instancia Ubuntu con Docker y el plugin Compose.</li>
+              <li><code>docker compose up -d --build</code> levanta ambos servicios.</li>
+              <li>El security group solo abre <strong>22</strong> y <strong>80</strong>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Imagen</th>
+                <th>Puerto</th>
+                <th>Responsabilidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>frontend</strong></td>
+                <td><code>nginx:alpine</code></td>
+                <td>80 → host</td>
+                <td>Interfaz, assets y reverse proxy de la API.</td>
+              </tr>
+              <tr>
+                <td><strong>backend</strong></td>
+                <td><code>node:20-slim</code></td>
+                <td>3000 → interno</td>
+                <td>API REST y base de datos SQLite.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <!-- CONCLUSIÓN -->
       <section id="sec-conclusiones" class="content-section d-none">
-        <div class="card shadow-sm p-4 border-0">
-          <h3>Conclusión y Reflexión Final</h3>
-          <p class="mt-2">Integración exitosa de arquitectura multinivel servida en contenedores Docker y desplegada en la nube.</p>
+        <div class="section-head">
+          <div>
+            <h2>Conclusión</h2>
+            <p>Qué resuelve esta arquitectura y qué se aprendió al desplegarla.</p>
+          </div>
+        </div>
+
+        <div class="conclusion">
+          <ul>
+            <li>La separación en dos contenedores aísla la interfaz del acceso a datos: nginx nunca toca SQLite, solo reenvía <code>/api/</code>.</li>
+            <li>El backend no se publica al exterior; únicamente es alcanzable por la red bridge interna.</li>
+            <li>Mantener los videos fuera de la imagen reduce el tamaño del build y permite actualizarlos por <code>scp</code> sin reconstruir.</li>
+            <li>El seed idempotente permite agregar evidencias nuevas sin duplicar registros ni tocar el HTML.</li>
+          </ul>
+          <p class="conclusion-note">
+            El mismo <code>docker-compose.yml</code> corre en local y en EC2, así que el despliegue
+            consiste en clonar el repositorio, instalar Docker y levantar los servicios.
+          </p>
         </div>
       </section>
 
     </main>
   </div>
 
-  <script src="js/app.js"></script>
+  <footer class="site-footer">
+    <span>TecNM · Instituto Tecnológico de Saltillo</span>
+    <span>Cómputo en la Nube · 2026</span>
+  </footer>
+
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
