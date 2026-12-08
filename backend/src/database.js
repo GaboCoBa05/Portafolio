@@ -9,28 +9,120 @@ const db = new sqlite3.Database(dbPath);
  * Los archivos de video viven en frontend/public/assets/videos/ y NO se
  * versionan en git (ver .gitignore): se copian al servidor con scp después
  * del despliegue. Por eso se mantiene esta lista como fuente de verdad.
+ *
+ * `anexos` se guarda como JSON (texto) para poder listar varios enlaces por
+ * evidencia sin agregar tablas nuevas.
  */
 const EVIDENCIAS = [
   {
-    titulo: 'Evidencia 1: Exploración en AWS',
-    descripcion: 'Acceso a la plataforma y configuración de servidor Ubuntu',
+    titulo: 'Acceso y exploración de la consola de AWS',
+    tema: 'Proveedores de nube · Amazon Web Services',
+    descripcion:
+      'Inicio de sesión en la consola de AWS y recorrido por los servicios básicos de la cuenta del curso.',
+    resultados:
+      'Se verificó el acceso con las credenciales institucionales, se identificaron las regiones disponibles y se localizaron los servicios EC2 y S3 dentro de la consola.',
+    reflexion:
+      'La consola concentra decenas de servicios y la primera dificultad fue entender la jerarquía de la cuenta y las regiones. Antes de crear cualquier recurso hay que saber dónde se está creando.',
+    anexos: JSON.stringify([
+      { etiqueta: 'Video de la sesión', url: 'assets/videos/AWSLogin.mp4' }
+    ]),
     video_url: 'assets/videos/AWSLogin.mp4',
     fecha: '22/09/2026'
   },
   {
-    titulo: 'Evidencia 2: Exploración en MS Azure',
-    descripcion: 'Acceso a la plataforma y despliegue de infraestructura',
+    titulo: 'Acceso y exploración del portal de Microsoft Azure',
+    tema: 'Proveedores de nube · Microsoft Azure',
+    descripcion:
+      'Inicio de sesión en el portal de Azure y revisión de la suscripción y los recursos disponibles.',
+    resultados:
+      'Se ingresó al portal, se revisó la suscripción activa y se ubicaron los servicios equivalentes a los de AWS: máquinas virtuales, redes y grupos de recursos.',
+    reflexion:
+      'Los conceptos son los mismos que en AWS, pero Azure los organiza por grupos de recursos. Comparar ambos portales dejó claro que la nube es un modelo de servicio, no un producto de una sola empresa.',
+    anexos: JSON.stringify([
+      { etiqueta: 'Video de la sesión', url: 'assets/videos/AzureLogin.mp4' }
+    ]),
     video_url: 'assets/videos/AzureLogin.mp4',
     fecha: '22/09/2026'
   },
   {
-    titulo: 'Evidencia 3: 3.1 Máquinas Virtuales',
-    descripcion: 'Creación y configuración de máquinas virtuales en la nube',
-    // El nombre real del archivo lleva un espacio: "3.1 VMs.mp4".
+    titulo: 'Creación y configuración de máquinas virtuales',
+    tema: 'Infraestructura como servicio · Máquinas virtuales',
+    descripcion:
+      'Creación de una máquina virtual en la nube a partir de una imagen de sistema operativo Linux.',
+    resultados:
+      'Se desplegó la máquina virtual, se eligió el tipo de instancia, se configuró la red y el acceso, y la instancia quedó en ejecución y accesible por SSH.',
+    reflexion:
+      'Elegir el tamaño de la instancia y abrir solo los puertos necesarios cambia el costo y la superficie de ataque. Fue la práctica donde la seguridad dejó de ser un tema teórico.',
+    anexos: JSON.stringify([
+      { etiqueta: 'Video de la práctica', url: 'assets/videos/3.1%20VMs.mp4' }
+    ]),
     video_url: 'assets/videos/3.1%20VMs.mp4',
     fecha: '06/10/2026'
   }
 ];
+
+// Columnas agregadas después de la primera versión del esquema. SQLite no
+// permite ADD COLUMN NOT NULL sin valor por defecto, así que se usa TEXT.
+const COLUMNAS_NUEVAS = [
+  { nombre: 'tema', definicion: "TEXT NOT NULL DEFAULT ''" },
+  { nombre: 'resultados', definicion: "TEXT NOT NULL DEFAULT ''" },
+  { nombre: 'reflexion', definicion: "TEXT NOT NULL DEFAULT ''" },
+  { nombre: 'anexos', definicion: "TEXT NOT NULL DEFAULT '[]'" }
+];
+
+function sembrar() {
+  // UPSERT: la primera vez inserta, las siguientes actualiza el contenido sin
+  // duplicar. Así el seed es idempotente y se puede reescribir cada arranque.
+  const stmt = db.prepare(`
+    INSERT INTO evidencias (titulo, tema, descripcion, resultados, reflexion, anexos, video_url, fecha)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(video_url) DO UPDATE SET
+      titulo = excluded.titulo,
+      tema = excluded.tema,
+      descripcion = excluded.descripcion,
+      resultados = excluded.resultados,
+      reflexion = excluded.reflexion,
+      anexos = excluded.anexos,
+      fecha = excluded.fecha
+  `);
+
+  EVIDENCIAS.forEach((ev) => {
+    stmt.run([
+      ev.titulo,
+      ev.tema,
+      ev.descripcion,
+      ev.resultados,
+      ev.reflexion,
+      ev.anexos,
+      ev.video_url,
+      ev.fecha
+    ]);
+  });
+
+  stmt.finalize();
+}
+
+function migrar(callback) {
+  db.all('PRAGMA table_info(evidencias)', (err, columnas) => {
+    if (err) return callback(err);
+
+    const existentes = new Set(columnas.map((c) => c.name));
+    const faltantes = COLUMNAS_NUEVAS.filter((c) => !existentes.has(c.nombre));
+    if (faltantes.length === 0) return callback();
+
+    // En serie: cada ALTER espera al anterior antes de continuar.
+    let i = 0;
+    const siguiente = () => {
+      if (i >= faltantes.length) return callback();
+      const { nombre, definicion } = faltantes[i++];
+      db.run(`ALTER TABLE evidencias ADD COLUMN ${nombre} ${definicion}`, (e) => {
+        if (e) return callback(e);
+        siguiente();
+      });
+    };
+    siguiente();
+  });
+}
 
 db.serialize(() => {
   db.run(`
@@ -49,17 +141,14 @@ db.serialize(() => {
     'CREATE UNIQUE INDEX IF NOT EXISTS idx_evidencias_video_url ON evidencias(video_url)'
   );
 
-  // INSERT OR IGNORE hace el seed idempotente: no duplica ni truena si la
-  // fila ya está, y agrega las evidencias nuevas en cada arranque.
-  const stmt = db.prepare(
-    'INSERT OR IGNORE INTO evidencias (titulo, descripcion, video_url, fecha) VALUES (?, ?, ?, ?)'
-  );
-
-  EVIDENCIAS.forEach((ev) => {
-    stmt.run([ev.titulo, ev.descripcion, ev.video_url, ev.fecha]);
+  // La migración corre después de crear la tabla y antes de sembrar.
+  migrar((err) => {
+    if (err) {
+      console.error('[database] No se pudo migrar el esquema:', err.message);
+      return;
+    }
+    sembrar();
   });
-
-  stmt.finalize();
 });
 
 module.exports = db;

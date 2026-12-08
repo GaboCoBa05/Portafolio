@@ -1,4 +1,12 @@
-const SECCIONES = ['portada', 'evidencias', 'arquitectura', 'conclusiones'];
+const SECCIONES = [
+  'portada',
+  'introduccion',
+  'objetivos',
+  'evidencias',
+  'arquitectura',
+  'conclusiones',
+  'anexos'
+];
 const SECCION_INICIAL = 'portada';
 
 let evidenciasCache = null;
@@ -42,6 +50,16 @@ function escaparHtml(texto) {
   return String(texto ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
+}
+
+/* Los anexos se guardan en la base como JSON; si viene mal, no rompe la vista. */
+function anexosDe(evidencia) {
+  try {
+    const lista = JSON.parse(evidencia.anexos || '[]');
+    return Array.isArray(lista) ? lista : [];
+  } catch (err) {
+    return [];
+  }
 }
 
 /* Contador de evidencias junto al enlace del menú. */
@@ -132,17 +150,39 @@ function pintarEvidencias(evidencias, container) {
 
   // Una tarjeta por registro: agregar un video en la BD basta para que
   // aparezca aquí sin tocar el HTML.
-  container.innerHTML = evidencias.map((ev, i) => `
-    <div class="col-md-6">
+  container.innerHTML = evidencias.map((ev, i) => {
+    const anexos = anexosDe(ev);
+    const resultados = ev.resultados ? `
+      <div class="ev-block">
+        <h4>Resultados obtenidos</h4>
+        <p>${escaparHtml(ev.resultados)}</p>
+      </div>` : '';
+    const reflexion = ev.reflexion ? `
+      <blockquote class="ev-reflexion">${escaparHtml(ev.reflexion)}</blockquote>` : '';
+    const tema = ev.tema ? `
+      <p class="ev-tema"><i class="bi bi-cloud"></i> ${escaparHtml(ev.tema)}</p>` : '';
+    const enlaces = anexos.length
+      ? anexos.map((a) => `
+        <a href="${escaparHtml(a.url)}" target="_blank" rel="noopener">
+          <i class="bi bi-paperclip"></i> ${escaparHtml(a.etiqueta || 'Anexo')}
+        </a>`).join('')
+      : '';
+
+    return `
+    <div class="col-lg-6">
       <article class="card h-100 border-0">
         <div class="card-body d-flex flex-column">
           <span class="ev-index">Evidencia ${String(i + 1).padStart(2, '0')}</span>
+          ${tema}
           <h3 class="ev-title">${escaparHtml(ev.titulo)}</h3>
           <p class="ev-desc">${escaparHtml(ev.descripcion)}</p>
+          ${resultados}
+          ${reflexion}
           <video controls playsinline preload="metadata" class="mt-auto">
             <source src="${escaparHtml(ev.video_url)}" type="video/mp4">
             Tu navegador no soporta el reproductor de video.
           </video>
+          ${enlaces ? `<div class="ev-anexos">${enlaces}</div>` : ''}
           <div class="ev-footer">
             <span class="ev-date"><i class="bi bi-calendar3"></i> ${escaparHtml(ev.fecha)}</span>
             <a class="text-decoration-none small" href="${escaparHtml(ev.video_url)}" target="_blank" rel="noopener">
@@ -151,8 +191,8 @@ function pintarEvidencias(evidencias, container) {
           </div>
         </div>
       </article>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 document.addEventListener('DOMContentLoaded', () => {

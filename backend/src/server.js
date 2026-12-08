@@ -10,7 +10,7 @@ app.use(express.json());
 
 // Endpoint para consultar evidencias desde la base de datos
 app.get('/api/evidencias', (req, res) => {
-  db.all("SELECT * FROM evidencias", [], (err, rows) => {
+  db.all("SELECT * FROM evidencias ORDER BY id ASC", [], (err, rows) => {
     if (err) {
       res.status(500).json({ error: err.message });
       return;

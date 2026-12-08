@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de evidencias de la materia Cómputo en la Nube, Ingeniería en Sistemas Computacionales, TecNM / Instituto Tecnológico de Saltillo.">
+  <meta name="description" content="Portafolio de evidencias de Cómputo en la Nube, Ingeniería en Sistemas Computacionales, TecNM / Instituto Tecnológico de Saltillo.">
   <meta name="theme-color" content="#18316b">
   <title>Portafolio de Evidencias · Cómputo en la Nube</title>
   <link rel="icon" type="image/png" href="assets/LOGO-VERTICAL-TECNM.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
@@ -37,15 +37,18 @@
   <div class="layout">
     <!-- MENÚ LATERAL -->
     <aside class="sidebar" aria-label="Secciones del portafolio">
-      <p class="sidebar-eyebrow">Menú de opciones</p>
+      <p class="sidebar-eyebrow">Contenido</p>
       <nav class="nav flex-column" id="mainMenu">
         <a class="nav-link" href="#portada" data-section="portada"><i class="bi bi-house-door"></i><span>Portada</span></a>
+        <a class="nav-link" href="#introduccion" data-section="introduccion"><i class="bi bi-info-circle"></i><span>Introducción</span></a>
+        <a class="nav-link" href="#objetivos" data-section="objetivos"><i class="bi bi-bullseye"></i><span>Objetivos</span></a>
         <a class="nav-link" href="#evidencias" data-section="evidencias">
           <i class="bi bi-collection-play"></i><span>Evidencias</span>
           <span class="nav-badge" id="ev-count" hidden>0</span>
         </a>
         <a class="nav-link" href="#arquitectura" data-section="arquitectura"><i class="bi bi-diagram-3"></i><span>Arquitectura</span></a>
         <a class="nav-link" href="#conclusiones" data-section="conclusiones"><i class="bi bi-journal-check"></i><span>Conclusión</span></a>
+        <a class="nav-link" href="#anexos" data-section="anexos"><i class="bi bi-paperclip"></i><span>Anexos</span></a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -64,12 +67,12 @@
       <!-- PORTADA -->
       <section id="sec-portada" class="content-section">
         <div class="hero">
-          <p class="hero-eyebrow"><i class="bi bi-cloud"></i> Cómputo en la Nube</p>
-          <h2>Exploración y despliegue de servicios en AWS y Azure</h2>
+          <p class="hero-eyebrow"><i class="bi bi-cloud"></i> Cómputo en la Nube · Diciembre 2026</p>
+          <h2>De la consola del proveedor al despliegue en contenedores</h2>
           <p class="hero-text">
-            Este portafolio reúne las evidencias en video de la materia. El sitio corre en dos
-            contenedores Docker: nginx sirve la interfaz y hace proxy hacia Express, que consulta
-            las evidencias desde SQLite.
+            Portafolio de evidencias de la materia Cómputo en la Nube. Reúne las prácticas de
+            acceso a AWS y Azure, la creación de máquinas virtuales y el despliegue de este mismo
+            sitio con Docker Compose sobre un servidor Linux en EC2.
           </p>
           <div class="hero-actions">
             <a class="btn btn-brand" href="#evidencias"><i class="bi bi-play-circle"></i> Ver evidencias</a>
@@ -84,31 +87,167 @@
           <dl class="hero-stats">
             <div><dt>3</dt><dd>evidencias en video</dd></div>
             <div><dt>2</dt><dd>contenedores Docker</dd></div>
-            <div><dt>1</dt><dd>volumen de solo lectura</dd></div>
+            <div><dt>1</dt><dd>despliegue en EC2</dd></div>
           </dl>
         </div>
 
-        <div class="info-grid">
-          <article class="info-card">
-            <i class="bi bi-mortarboard"></i>
-            <h3>Materia</h3>
-            <p>Cómputo en la Nube</p>
+        <article class="datos-card">
+          <header>
+            <h3><i class="bi bi-person-vcard"></i> Datos del portafolio</h3>
+            <span class="chip">12/26</span>
+          </header>
+          <dl class="datos-grid">
+            <div><dt>Estudiante</dt><dd>Axel Gabriel Coronado Ballesteros</dd></div>
+            <div><dt>Matrícula</dt><dd>h23051084</dd></div>
+            <div><dt>Materia</dt><dd>Cómputo en la Nube</dd></div>
+            <div><dt>Programa</dt><dd>Ingeniería en Sistemas Computacionales</dd></div>
+            <div><dt>Docente</dt><dd id="docente">Miguel Salazar del Bosque</dd></div>
+            <div><dt>Institución</dt><dd>TecNM · Instituto Tecnológico de Saltillo</dd></div>
+            <div><dt>Periodo</dt><dd>Diciembre 2026</dd></div>
+            <div><dt>Entregado</dt><dd>12/26</dd></div>
+          </dl>
+        </article>
+
+        <article class="toc-card">
+          <h3><i class="bi bi-list-ol"></i> Contenido</h3>
+          <ol class="toc">
+            <li><a href="#introduccion"><strong>Introducción</strong><span>Qué documenta el portafolio y con qué método.</span></a></li>
+            <li><a href="#objetivos"><strong>Objetivos</strong><span>Objetivo general, específicos y cobertura del temario.</span></a></li>
+            <li><a href="#evidencias"><strong>Evidencias</strong><span>Tres prácticas con resultados y reflexión.</span></a></li>
+            <li><a href="#arquitectura"><strong>Arquitectura</strong><span>Docker, nginx, Express y SQLite en producción.</span></a></li>
+            <li><a href="#conclusiones"><strong>Conclusión</strong><span>Reflexión final y trabajo futuro.</span></a></li>
+            <li><a href="#anexos"><strong>Anexos</strong><span>Videos, repositorio y referencias.</span></a></li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- INTRODUCCIÓN -->
+      <section id="sec-introduccion" class="content-section d-none">
+        <div class="section-head">
+          <div>
+            <h2>Introducción</h2>
+            <p>Qué se documenta, por qué importa y cómo se construyó cada evidencia.</p>
+          </div>
+          <span class="chip"><i class="bi bi-pencil-square"></i> Metodología</span>
+        </div>
+
+        <div class="prose">
+          <p>
+            Este portafolio reúne las evidencias de la materia <strong>Cómputo en la Nube</strong>.
+            El objetivo del curso es entender la nube como un modelo de servicio: alguien más
+            administra el hardware y el estudiante se concentra en desplegar, configurar y operar
+            sus propios sistemas sobre esa infraestructura.
+          </p>
+          <p>
+            Las evidencias en video corresponden a tres momentos del semestre: el acceso a la
+            consola de <strong>AWS</strong>, el acceso al portal de <strong>Microsoft Azure</strong> y
+            la <strong>creación de máquinas virtuales</strong>. A ellas se suma la evidencia del
+            proyecto integrador: este mismo sitio, publicado en una instancia EC2 con dos
+            contenedores, nginx como interfaz y proxy inverso, Express como API y SQLite como base
+            de datos.
+          </p>
+          <p>
+            Documentar importa porque en la nube casi todo es invisible: no hay un gabinete que
+            mostrar. El video, la captura y el repositorio son la forma de comprobar que el
+            trabajo se hizo. Por eso cada práctica incluye descripción, resultados, reflexión y
+            sus anexos.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Registro</h3>
+            <p>La práctica se realiza en la consola del proveedor y se graba la sesión completa.</p>
           </article>
-          <article class="info-card">
-            <i class="bi bi-diagram-2"></i>
-            <h3>Programa</h3>
-            <p>Ingeniería en Sistemas Computacionales</p>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Síntesis</h3>
+            <p>Se redactan descripción, resultados obtenidos y reflexión personal de la práctica.</p>
           </article>
-          <article class="info-card">
-            <i class="bi bi-building"></i>
-            <h3>Institución</h3>
-            <p>TecNM / Instituto Tecnológico de Saltillo</p>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Publicación</h3>
+            <p>La evidencia se registra en SQLite y el sitio la muestra sin tocar el HTML.</p>
           </article>
-          <article class="info-card">
-            <i class="bi bi-bullseye"></i>
-            <h3>Propósito</h3>
-            <p>Documentar las prácticas de la materia con evidencias audiovisuales servidas desde una base de datos.</p>
-          </article>
+        </div>
+
+        <p class="nota">
+          <i class="bi bi-info-circle"></i>
+          Los videos pesan más de 100 MB, así que no se versionan en Git: se copian al servidor por
+          <code>scp</code> y nginx los entrega desde un volumen de solo lectura.
+        </p>
+      </section>
+
+      <!-- OBJETIVOS -->
+      <section id="sec-objetivos" class="content-section d-none">
+        <div class="section-head">
+          <div>
+            <h2>Objetivos</h2>
+            <p>Qué se busca con el portafolio y qué temas del curso cubre.</p>
+          </div>
+        </div>
+
+        <article class="obj-general">
+          <p class="obj-label">Objetivo general</p>
+          <p>
+            Aplicar los servicios de cómputo en la nube de distintos proveedores para desplegar y
+            operar un sistema propio, documentando cada práctica con evidencias verificables y
+            manteniendo la infraestructura reproducible mediante contenedores.
+          </p>
+        </article>
+
+        <ol class="obj-list">
+          <li><strong>Acceder</strong> a las consolas de AWS y Azure y ubicar sus servicios principales.</li>
+          <li><strong>Crear</strong> una máquina virtual Linux en la nube y configurar su acceso.</li>
+          <li><strong>Contenerizar</strong> una aplicación con Docker y coordinarla con Docker Compose.</li>
+          <li><strong>Publicar</strong> el sistema en un servidor Linux con nginx como proxy inverso.</li>
+          <li><strong>Documentar</strong> cada práctica con descripción, resultados, reflexión y evidencia multimedia.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table class="table align-middle mb-0">
+            <caption class="table-caption">Cobertura del temario y dónde se evidencia</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tema del curso</th>
+                <th scope="col">Dónde se evidencia</th>
+                <th scope="col">Tipo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Computación en la nube y modelos de servicio</td>
+                <td>Introducción y Evidencias 1 y 2</td>
+                <td>Video + texto</td>
+              </tr>
+              <tr>
+                <td>Proveedores: AWS y Microsoft Azure</td>
+                <td>Evidencias 1 y 2</td>
+                <td>Video</td>
+              </tr>
+              <tr>
+                <td>Infraestructura como servicio: máquinas virtuales</td>
+                <td>Evidencia 3</td>
+                <td>Video</td>
+              </tr>
+              <tr>
+                <td>Contenedores y Docker Compose</td>
+                <td>Arquitectura (docker-compose.yml)</td>
+                <td>Proyecto</td>
+              </tr>
+              <tr>
+                <td>Arquitectura distribuida: frontend, API y base de datos</td>
+                <td>Arquitectura y sección de evidencias dinámicas</td>
+                <td>Proyecto</td>
+              </tr>
+              <tr>
+                <td>Despliegue en Linux con nginx y proxy inverso</td>
+                <td>Arquitectura · despliegue en EC2</td>
+                <td>Proyecto</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -116,7 +255,7 @@
       <section id="sec-evidencias" class="content-section d-none">
         <div class="section-head">
           <div>
-            <h2>Evidencias audiovisuales</h2>
+            <h2>Evidencias de aprendizaje</h2>
             <p>Cada tarjeta se genera desde un registro de la base de datos, no desde el HTML.</p>
           </div>
           <span class="chip"><i class="bi bi-database"></i> SQLite</span>
@@ -191,7 +330,7 @@
               <li>Expone <strong>3000</strong> solo dentro de la red interna.</li>
               <li><code>GET /api/evidencias</code> y <code>GET /api/status</code>.</li>
               <li>SQLite con la tabla <code>evidencias</code>.</li>
-              <li>Seed idempotente: <code>INSERT OR IGNORE</code> en cada arranque.</li>
+              <li>Seed idempotente con <code>ON CONFLICT DO UPDATE</code>.</li>
             </ul>
           </article>
 
@@ -230,10 +369,10 @@
           <table class="table align-middle mb-0">
             <thead>
               <tr>
-                <th>Servicio</th>
-                <th>Imagen</th>
-                <th>Puerto</th>
-                <th>Responsabilidad</th>
+                <th scope="col">Servicio</th>
+                <th scope="col">Imagen</th>
+                <th scope="col">Puerto</th>
+                <th scope="col">Responsabilidad</th>
               </tr>
             </thead>
             <tbody>
@@ -252,15 +391,42 @@
             </tbody>
           </table>
         </div>
+
+        <div class="callout">
+          <i class="bi bi-shield-check"></i>
+          <div>
+            <strong>Sin rutas rotas.</strong>
+            <p>
+              nginx resuelve los estáticos con <code>try_files $uri =404</code>: si un recurso no
+              existe responde 404 en lugar de devolver el <code>index.html</code>. Los videos se
+              sirven con rangos HTTP para poder adelantar la reproducción.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <!-- CONCLUSIÓN -->
+      <!-- CONCLUSIÓN / REFLEXIÓN FINAL -->
       <section id="sec-conclusiones" class="content-section d-none">
         <div class="section-head">
           <div>
-            <h2>Conclusión</h2>
-            <p>Qué resuelve esta arquitectura y qué se aprendió al desplegarla.</p>
+            <h2>Reflexión final y conclusión</h2>
+            <p>Qué resuelve esta arquitectura, qué se aprendió y qué falta.</p>
           </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            El curso dejó una idea que se repite en todas las prácticas: la nube no elimina la
+            infraestructura, solo cambia quién la administra. Lo que antes era un servidor físico
+            ahora es una consola, una región y una factura; el trabajo de configurar, asegurar y
+            documentar sigue siendo del equipo de desarrollo.
+          </p>
+          <p>
+            La segunda idea es la repetibilidad. Este portafolio no vive en una carpeta: se
+            reconstruye con <code>docker compose up --build</code> en cualquier máquina con Docker
+            instalado. Esa propiedad es la que convierte una práctica escolar en algo parecido a un
+            despliegue real.
+          </p>
         </div>
 
         <div class="conclusion">
@@ -269,22 +435,81 @@
             <li>El backend no se publica al exterior; únicamente es alcanzable por la red bridge interna.</li>
             <li>Mantener los videos fuera de la imagen reduce el tamaño del build y permite actualizarlos por <code>scp</code> sin reconstruir.</li>
             <li>El seed idempotente permite agregar evidencias nuevas sin duplicar registros ni tocar el HTML.</li>
+            <li>Comparar AWS y Azure mostró que los conceptos se transfieren entre proveedores; cambia la interfaz, no el modelo.</li>
           </ul>
-          <p class="conclusion-note">
-            El mismo <code>docker-compose.yml</code> corre en local y en EC2, así que el despliegue
-            consiste en clonar el repositorio, instalar Docker y levantar los servicios.
-          </p>
         </div>
+
+        <div class="split">
+          <article class="mini-card">
+            <h3><i class="bi bi-arrow-up-right-circle"></i> Trabajo futuro</h3>
+            <ul>
+              <li>Dominio propio con HTTPS y renovación automática de certificados.</li>
+              <li>IP elástica para que el enlace no cambie al reiniciar la instancia.</li>
+              <li>Despliegue automático con GitHub Actions en lugar de <code>git pull</code> manual.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3><i class="bi bi-exclamation-diamond"></i> Limitaciones</h3>
+            <ul>
+              <li>La instancia es de un solo nodo: si se detiene, el sitio no responde.</li>
+              <li>SQLite está dentro del contenedor y se re-siembra al reconstruir.</li>
+              <li>Los videos superan los 100 MB, así que no están en el repositorio.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ANEXOS Y REFERENCIAS -->
+      <section id="sec-anexos" class="content-section d-none">
+        <div class="section-head">
+          <div>
+            <h2>Anexos y referencias</h2>
+            <p>Material de consulta y fuentes utilizadas.</p>
+          </div>
+          <span class="chip"><i class="bi bi-paperclip"></i> Anexos</span>
+        </div>
+
+        <div class="split">
+          <article class="mini-card">
+            <h3><i class="bi bi-folder2-open"></i> Anexos del proyecto</h3>
+            <ul class="link-list">
+              <li><a href="assets/videos/AWSLogin.mp4" target="_blank" rel="noopener">Anexo A · Video de acceso a AWS</a></li>
+              <li><a href="assets/videos/AzureLogin.mp4" target="_blank" rel="noopener">Anexo B · Video de acceso a Azure</a></li>
+              <li><a href="assets/videos/3.1%20VMs.mp4" target="_blank" rel="noopener">Anexo C · Video de máquinas virtuales</a></li>
+              <li><a href="https://github.com/GaboCoBa05/Portafolio" target="_blank" rel="noopener">Anexo D · Repositorio en GitHub</a></li>
+              <li><a href="https://github.com/GaboCoBa05/Portafolio/blob/main/docker-compose.yml" target="_blank" rel="noopener">Anexo E · docker-compose.yml</a></li>
+              <li><a href="https://github.com/GaboCoBa05/Portafolio/blob/main/deploy/ec2-setup.sh" target="_blank" rel="noopener">Anexo F · Script de preparación en EC2</a></li>
+            </ul>
+          </article>
+
+          <article class="mini-card">
+            <h3><i class="bi bi-book"></i> Referencias</h3>
+            <ul class="link-list">
+              <li><a href="https://docs.aws.amazon.com/ec2/" target="_blank" rel="noopener">Amazon EC2 · Documentación oficial</a></li>
+              <li><a href="https://learn.microsoft.com/azure/virtual-machines/" target="_blank" rel="noopener">Azure Virtual Machines · Microsoft Learn</a></li>
+              <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Docker Compose · Documentación oficial</a></li>
+              <li><a href="https://nginx.org/en/docs/" target="_blank" rel="noopener">nginx · Documentación oficial</a></li>
+              <li><a href="https://expressjs.com/" target="_blank" rel="noopener">Express · Guía oficial</a></li>
+              <li><a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener">SQLite · Documentación oficial</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="nota">
+          <i class="bi bi-camera-video"></i>
+          Las evidencias en video se grabaron durante las sesiones de clase y se conservan fuera
+          del repositorio por su tamaño; se publican desde el volumen del servidor.
+        </p>
       </section>
 
     </main>
   </div>
 
   <footer class="site-footer">
-    <span>TecNM · Instituto Tecnológico de Saltillo</span>
-    <span>Cómputo en la Nube · 2026</span>
+    <span>Axel Gabriel Coronado Ballesteros · h23051084</span>
+    <span>TecNM · ITS Saltillo · Cómputo en la Nube 2026</span>
   </footer>
 
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
