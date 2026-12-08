@@ -45,14 +45,14 @@ const EVIDENCIAS = [
     fecha: '22/09/2026'
   },
   {
-    titulo: 'Creación y configuración de máquinas virtuales',
-    tema: 'Infraestructura como servicio · Máquinas virtuales',
+    titulo: 'Infraestructura local con tres máquinas virtuales',
+    tema: 'Virtualización · Laboratorio local',
     descripcion:
-      'Creación de una máquina virtual en la nube a partir de una imagen de sistema operativo Linux.',
+      'Montaje de un laboratorio local con tres máquinas virtuales para practicar instalación, configuración y comunicación entre sistemas.',
     resultados:
-      'Se desplegó la máquina virtual, se eligió el tipo de instancia, se configuró la red y el acceso, y la instancia quedó en ejecución y accesible por SSH.',
+      'Las tres máquinas quedaron creadas y conectadas dentro del laboratorio local: se definió el sistema operativo, la memoria y el almacenamiento de cada una, y se verificó la comunicación entre ellas.',
     reflexion:
-      'Elegir el tamaño de la instancia y abrir solo los puertos necesarios cambia el costo y la superficie de ataque. Fue la práctica donde la seguridad dejó de ser un tema teórico.',
+      'Trabajar con virtualización local deja ver todo lo que un proveedor de nube administra por ti: la red, el almacenamiento y el ciclo de vida de cada máquina los tuve que resolver a mano.',
     anexos: JSON.stringify([
       { etiqueta: 'Video de la práctica', url: 'assets/videos/3.1%20VMs.mp4' }
     ]),

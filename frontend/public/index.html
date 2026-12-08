@@ -9,7 +9,23 @@
   <link rel="icon" type="image/png" href="assets/LOGO-VERTICAL-TECNM.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script>
+    // Aplica el tema guardado antes del primer pintado para evitar destellos.
+    (function () {
+      try {
+        var guardado = JSON.parse(localStorage.getItem('portafolio-tema') || '{}');
+        var modo = guardado.modo ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        document.documentElement.dataset.modo = modo;
+        document.documentElement.dataset.acento = guardado.acento || 'azul';
+        document.documentElement.setAttribute('data-bs-theme', modo === 'oscuro' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.modo = 'claro';
+        document.documentElement.dataset.acento = 'azul';
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -40,6 +56,7 @@
       <p class="sidebar-eyebrow">Contenido</p>
       <nav class="nav flex-column" id="mainMenu">
         <a class="nav-link" href="#portada" data-section="portada"><i class="bi bi-house-door"></i><span>Portada</span></a>
+        <a class="nav-link" href="#sobre-mi" data-section="sobre-mi"><i class="bi bi-person-badge"></i><span>Sobre mí</span></a>
         <a class="nav-link" href="#introduccion" data-section="introduccion"><i class="bi bi-info-circle"></i><span>Introducción</span></a>
         <a class="nav-link" href="#objetivos" data-section="objetivos"><i class="bi bi-bullseye"></i><span>Objetivos</span></a>
         <a class="nav-link" href="#evidencias" data-section="evidencias">
@@ -71,12 +88,13 @@
           <h2>De la consola del proveedor al despliegue en contenedores</h2>
           <p class="hero-text">
             Portafolio de evidencias de la materia Cómputo en la Nube. Reúne las prácticas de
-            acceso a AWS y Azure, la creación de máquinas virtuales y el despliegue de este mismo
-            sitio con Docker Compose sobre un servidor Linux en EC2.
+            acceso y exploración de AWS y Azure, un laboratorio local con tres máquinas virtuales
+            y el despliegue de este mismo sitio con Docker Compose sobre un servidor Linux en EC2.
           </p>
           <div class="hero-actions">
             <a class="btn btn-brand" href="#evidencias"><i class="bi bi-play-circle"></i> Ver evidencias</a>
             <a class="btn btn-ghost" href="#arquitectura"><i class="bi bi-diagram-3"></i> Ver arquitectura</a>
+            <a class="btn btn-ghost" href="#sobre-mi"><i class="bi bi-person-badge"></i> Sobre mí</a>
           </div>
           <ul class="hero-chips">
             <li>AWS</li>
@@ -94,7 +112,7 @@
         <article class="datos-card">
           <header>
             <h3><i class="bi bi-person-vcard"></i> Datos del portafolio</h3>
-            <span class="chip">12/26</span>
+            <span class="chip">Entrega 07/12/2026</span>
           </header>
           <dl class="datos-grid">
             <div><dt>Estudiante</dt><dd>Axel Gabriel Coronado Ballesteros</dd></div>
@@ -103,14 +121,15 @@
             <div><dt>Programa</dt><dd>Ingeniería en Sistemas Computacionales</dd></div>
             <div><dt>Docente</dt><dd id="docente">Miguel Salazar del Bosque</dd></div>
             <div><dt>Institución</dt><dd>TecNM · Instituto Tecnológico de Saltillo</dd></div>
-            <div><dt>Periodo</dt><dd>Diciembre 2026</dd></div>
-            <div><dt>Entregado</dt><dd>12/26</dd></div>
+            <div><dt>Periodo</dt><dd>Agosto – Diciembre 2026</dd></div>
+            <div><dt>Fecha de entrega</dt><dd>07/12/2026</dd></div>
           </dl>
         </article>
 
         <article class="toc-card">
           <h3><i class="bi bi-list-ol"></i> Contenido</h3>
           <ol class="toc">
+            <li><a href="#sobre-mi"><strong>Sobre mí</strong><span>Quién soy y hacia dónde voy.</span></a></li>
             <li><a href="#introduccion"><strong>Introducción</strong><span>Qué documenta el portafolio y con qué método.</span></a></li>
             <li><a href="#objetivos"><strong>Objetivos</strong><span>Objetivo general, específicos y cobertura del temario.</span></a></li>
             <li><a href="#evidencias"><strong>Evidencias</strong><span>Tres prácticas con resultados y reflexión.</span></a></li>
@@ -119,6 +138,68 @@
             <li><a href="#anexos"><strong>Anexos</strong><span>Videos, repositorio y referencias.</span></a></li>
           </ol>
         </article>
+      </section>
+
+      <!-- SOBRE MÍ -->
+      <section id="sec-sobre-mi" class="content-section d-none">
+        <div class="section-head">
+          <div>
+            <h2>Sobre mí</h2>
+            <p>Quién soy, qué estoy aprendiendo y hacia dónde quiero ir.</p>
+          </div>
+          <span class="chip"><i class="bi bi-person-heart"></i> Gabo</span>
+        </div>
+
+        <div class="about">
+          <article class="about-id">
+            <div class="monogram" aria-hidden="true">GB</div>
+            <h3>Axel Gabriel Coronado Ballesteros</h3>
+            <p class="about-alias">«Gabo»</p>
+            <p class="about-role">Entusiasta de la ingeniería · Estudiante de ISC</p>
+            <ul class="about-tags">
+              <li>Aprendizaje autónomo</li>
+              <li>Arquitecturas en la nube</li>
+              <li>Análisis de datos</li>
+              <li>Full stack</li>
+            </ul>
+          </article>
+
+          <article class="about-body">
+            <p class="about-lead">
+              Soy Gabriel y me dicen <strong>Gabo</strong>. Soy un entusiasta de la ingeniería y de
+              todo lo que la rodea: me gusta aprender por mi cuenta distintos lenguajes,
+              frameworks y herramientas, y ahora estoy aprendiendo arquitecturas en la nube.
+            </p>
+            <p>
+              Ese interés es el que me trajo hasta aquí. En lugar de quedarme con la teoría,
+              armé este portafolio como un sistema real: dos contenedores, una API, una base de
+              datos y un servidor en EC2 que cualquiera puede abrir desde el navegador.
+            </p>
+            <p>
+              A futuro me dedicaré al <strong>análisis de datos</strong> y me desarrollaré como
+              <strong>full stack developer</strong>. Mientras tanto, sigo probando cosas nuevas y
+              documentando lo que aprendo.
+            </p>
+          </article>
+        </div>
+
+        <div class="path-grid">
+          <article class="path-card">
+            <span class="path-step">Ahora</span>
+            <h3><i class="bi bi-cloud-arrow-up"></i> Arquitecturas en la nube</h3>
+            <p>Aprendiendo cómo se compone un despliegue real: AWS, Azure, Docker y Linux.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-step">Siguiente</span>
+            <h3><i class="bi bi-graph-up"></i> Análisis de datos</h3>
+            <p>Convertir datos en decisiones: limpiar, explorar y explicar lo que dicen.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-step">Meta</span>
+            <h3><i class="bi bi-code-slash"></i> Full stack developer</h3>
+            <p>Construir de punta a punta, con base sólida en infraestructura y despliegue.</p>
+          </article>
+        </div>
       </section>
 
       <!-- INTRODUCCIÓN -->
@@ -139,12 +220,12 @@
             sus propios sistemas sobre esa infraestructura.
           </p>
           <p>
-            Las evidencias en video corresponden a tres momentos del semestre: el acceso a la
-            consola de <strong>AWS</strong>, el acceso al portal de <strong>Microsoft Azure</strong> y
-            la <strong>creación de máquinas virtuales</strong>. A ellas se suma la evidencia del
-            proyecto integrador: este mismo sitio, publicado en una instancia EC2 con dos
-            contenedores, nginx como interfaz y proxy inverso, Express como API y SQLite como base
-            de datos.
+            Las evidencias en video corresponden a tres momentos del semestre: el acceso y la
+            exploración de la consola de <strong>AWS</strong>, el acceso al portal de
+            <strong>Microsoft Azure</strong> y el montaje de un <strong>laboratorio local con tres
+            máquinas virtuales</strong>. A ellas se suma la evidencia del proyecto integrador: este
+            mismo sitio, publicado en una instancia EC2 con dos contenedores, nginx como interfaz y
+            proxy inverso, Express como API y SQLite como base de datos.
           </p>
           <p>
             Documentar importa porque en la nube casi todo es invisible: no hay un gabinete que
@@ -158,7 +239,7 @@
           <article class="step">
             <span class="step-num">01</span>
             <h3>Registro</h3>
-            <p>La práctica se realiza en la consola del proveedor y se graba la sesión completa.</p>
+            <p>La práctica se realiza en la consola del proveedor o en el virtualizador local, y se graba la sesión.</p>
           </article>
           <article class="step">
             <span class="step-num">02</span>
@@ -199,7 +280,7 @@
 
         <ol class="obj-list">
           <li><strong>Acceder</strong> a las consolas de AWS y Azure y ubicar sus servicios principales.</li>
-          <li><strong>Crear</strong> una máquina virtual Linux en la nube y configurar su acceso.</li>
+          <li><strong>Crear</strong> y configurar un laboratorio local con tres máquinas virtuales.</li>
           <li><strong>Contenerizar</strong> una aplicación con Docker y coordinarla con Docker Compose.</li>
           <li><strong>Publicar</strong> el sistema en un servidor Linux con nginx como proxy inverso.</li>
           <li><strong>Documentar</strong> cada práctica con descripción, resultados, reflexión y evidencia multimedia.</li>
@@ -227,7 +308,7 @@
                 <td>Video</td>
               </tr>
               <tr>
-                <td>Infraestructura como servicio: máquinas virtuales</td>
+                <td>Virtualización local: infraestructura de tres máquinas virtuales</td>
                 <td>Evidencia 3</td>
                 <td>Video</td>
               </tr>
@@ -505,11 +586,49 @@
     </main>
   </div>
 
+  <!-- CONTROL DE APARIENCIA -->
+  <div class="theme-ui">
+    <div class="theme-panel" id="theme-panel" hidden>
+      <div class="theme-panel-head">
+        <strong>Apariencia</strong>
+        <button class="theme-close" type="button" id="theme-close" aria-label="Cerrar panel de apariencia">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="theme-row">
+        <span class="theme-label">Modo</span>
+        <div class="seg" role="group" aria-label="Modo de color">
+          <button type="button" data-modo="claro" aria-pressed="false"><i class="bi bi-sun"></i> Claro</button>
+          <button type="button" data-modo="oscuro" aria-pressed="false"><i class="bi bi-moon-stars"></i> Oscuro</button>
+        </div>
+      </div>
+
+      <div class="theme-row">
+        <span class="theme-label">Color</span>
+        <div class="swatches" role="group" aria-label="Color de acento">
+          <button type="button" class="swatch" data-acento="azul" style="--sw:#18316b" aria-label="Azul institucional" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-acento="verde" style="--sw:#0f5f57" aria-label="Verde petróleo" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-acento="violeta" style="--sw:#4b2d7f" aria-label="Violeta" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-acento="cobre" style="--sw:#8a4a1f" aria-label="Cobre" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-acento="rosa" style="--sw:#7a1f4d" aria-label="Rosa profundo" aria-pressed="false"></button>
+        </div>
+      </div>
+
+      <p class="theme-hint"><i class="bi bi-check2-circle"></i> Se guarda solo en este navegador.</p>
+    </div>
+
+    <button class="theme-fab" type="button" id="theme-fab" aria-expanded="false" aria-controls="theme-panel" title="Cambiar tema o color">
+      <i class="bi bi-palette"></i>
+      <span class="visually-hidden">Cambiar tema o color</span>
+    </button>
+  </div>
+
   <footer class="site-footer">
     <span>Axel Gabriel Coronado Ballesteros · h23051084</span>
     <span>TecNM · ITS Saltillo · Cómputo en la Nube 2026</span>
   </footer>
 
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
